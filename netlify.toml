@@ -1,17 +1,5 @@
+# jakesauter.com is a mirror of https://jakesauter.github.io (repo jakesauter/jakesauter.github.io).
+# A GitHub Action in that repo copies the site into mirror/ on every push; Netlify serves it as-is.
 [build]
-command = 'hugo'
-publish = 'public'
-[build.environment]
-HUGO_VERSION = '0.88.1'
-
-
-[context]
-[context.branch-deploy]
-command = 'hugo -F -b $DEPLOY_PRIME_URL'
-
-[context.deploy-preview]
-command = 'hugo -F -b $DEPLOY_PRIME_URL'
-
-[context.production]
-[context.production.environment]
-HUGO_ENV = 'production'
+command = "echo 'static mirror, no build'"
+publish = "mirror"
